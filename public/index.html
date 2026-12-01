@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAMAIAH Institute of Technology | IQAC Research Projects Auto-Fill</title>
+  <!-- Google Fonts for crisp typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- PDF.js library for rendering PDF pages directly in browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Announcement / System Bar -->
+  <header class="system-navbar">
+    <div class="system-brand">
+      <span class="pulse-indicator"></span>
+      <span>AI-Powered PDF Auto-Fill Pipeline Active</span>
+    </div>
+    <div class="quick-samples-bar">
+      <span class="sample-label"><i class="fa-solid fa-bolt"></i> Instant Test Samples:</span>
+      <button type="button" class="btn-sample" id="btnSampleCyseck" title="Test with CySecK Cyber Security grant letter">
+        <i class="fa-solid fa-shield-halved"></i> Cyber Security (₹60,000)
+      </button>
+      <button type="button" class="btn-sample" id="btnSampleAiml" title="Test with AICTE AIML grant letter">
+        <i class="fa-solid fa-brain"></i> CSE - AIML (₹15,50,000)
+      </button>
+      <button type="button" class="btn-sample" id="btnSampleDsa" title="Test with SERB Data Structures grant letter">
+        <i class="fa-solid fa-diagram-project"></i> CSE - Data Structures (₹12,00,000)
+      </button>
+      <button type="button" class="btn-sample" id="btnSampleVgst" title="Test with VGST / KSTePS Grant sanction letter">
+        <i class="fa-solid fa-file-contract"></i> VGST CSE Core (₹20,00,000)
+      </button>
+      <button type="button" class="btn-db" id="btnOpenRecords">
+        <i class="fa-solid fa-database"></i> Saved Projects (<span id="savedCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="app-layout">
+    
+    <!-- Portal Header (Faithful to Ramaiah IQAC Portal) -->
+    <header class="portal-header-card">
+      <div class="header-left">
+        <!-- Official Original Ramaiah Logo -->
+        <div class="ramaiah-branding-wrapper">
+          <img src="assets/rit_logo.png" alt="RAMAIAH Institute of Technology" class="official-rit-logo">
+          <div class="iqac-tagline-text">Internal Quality Assurance Cell (IQAC)</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="badge-pill">
+          <div class="pill-title">Research</div>
+          <div class="pill-subtitle">Projects</div>
+          <div class="pill-year" id="headerYear">2026</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Split Screen Workspace -->
+    <div class="workspace-grid" id="workspaceGrid">
+      
+      <!-- Left Column: Document Viewer & Extractor Intelligence -->
+      <section class="doc-viewer-panel" id="docViewerPanel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Sanction Letter Preview</span>
+          </div>
+          <div class="viewer-actions">
+            <span id="pageInfo" class="page-counter">Page 1 / 1</span>
+            <button type="button" class="btn-icon" id="prevPage" title="Previous Page"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="btn-icon" id="nextPage" title="Next Page"><i class="fa-solid fa-chevron-right"></i></button>
+            <button type="button" class="btn-icon" id="zoomIn" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+            <button type="button" class="btn-icon" id="zoomOut" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+          </div>
+        </div>
+
+        <div class="pdf-canvas-container" id="pdfContainer">
+          <div class="empty-pdf-state" id="emptyPdfState">
+            <div class="empty-icon"><i class="fa-regular fa-file-lines"></i></div>
+            <h3>No Sanction Letter Loaded</h3>
+            <p>Upload a PDF sanction letter or click one of the quick test buttons above to auto-extract details.</p>
+            <button type="button" class="btn-secondary" onclick="document.getElementById('fileInput').click()">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Choose File
+            </button>
+          </div>
+          <canvas id="pdfCanvas" class="pdf-canvas hidden"></canvas>
+        </div>
+
+        <!-- Extraction Intelligence Summary Box -->
+        <div class="extraction-card" id="extractionSummaryCard">
+          <div class="extraction-card-header">
+            <h4><i class="fa-solid fa-microchip"></i> Extraction Diagnostics</h4>
+            <span class="badge-pill-small success" id="extractStatusBadge">Ready</span>
+          </div>
+          <div class="extraction-meta" id="extractionMeta">
+            <div class="meta-row">
+              <span class="meta-label">Detection Mode:</span>
+              <span class="meta-val" id="metaMethod">Awaiting Document</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Source Letter:</span>
+              <span class="meta-val" id="metaSource">None</span>
+            </div>
+          </div>
+          <div class="confidence-summary" id="confidenceSummary">
+            <!-- Dynamic pills for fields -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: The Ramaiah IQAC Form -->
+      <section class="form-panel">
+        <form id="iqacResearchForm" novalidate>
+
+          <!-- Status notification toast -->
+          <div class="status-banner hidden" id="statusBanner">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="statusBannerText">All fields auto-extracted with high confidence!</span>
+          </div>
+
+          <!-- 1. Principal Investigator (PI) -->
+          <div class="form-group-row">
+            <label class="field-label required">
+              Name of the Principal Investigator (PI)
+            </label>
+            <div class="input-compound">
+              <div class="compound-col prefix-col">
+                <select id="piPrefix" name="piPrefix" class="form-select prefix-select">
+                  <option value="Dr.">Dr.</option>
+                  <option value="Prof.">Prof.</option>
+                  <option value="Mr.">Mr.</option>
+                  <option value="Mrs.">Mrs.</option>
+                  <option value="Ms.">Ms.</option>
+                </select>
+                <span class="sub-label">Prefix</span>
+              </div>
+              <div class="compound-col name-col">
+                <input type="text" id="piFirstName" name="piFirstName" class="form-input" placeholder="First Name" required>
+                <span class="sub-label">First Name</span>
+              </div>
+              <div class="compound-col name-col">
+                <input type="text" id="piLastName" name="piLastName" class="form-input" placeholder="Last Name" required>
+                <span class="sub-label">Last Name</span>
+              </div>
+            </div>
+            <div class="field-feedback" id="feedback-pi"></div>
+          </div>
+
+          <!-- 2. Co-Principal Investigator (Co-PI) -->
+          <div class="form-group-row">
+            <label class="field-label">
+              Name of the Co Principal Investigator (Co - PI) -
+            </label>
+            <div class="input-compound">
+              <div class="compound-col prefix-col">
+                <select id="copiPrefix" name="copiPrefix" class="form-select prefix-select">
+                  <option value="Mr.">Mr.</option>
+                  <option value="Dr.">Dr.</option>
+                  <option value="Prof.">Prof.</option>
+                  <option value="Mrs.">Mrs.</option>
+                  <option value="Ms.">Ms.</option>
+                  <option value="">None</option>
+                </select>
+                <span class="sub-label">Prefix</span>
+              </div>
+              <div class="compound-col name-col">
+                <input type="text" id="copiFirstName" name="copiFirstName" class="form-input" placeholder="First Name">
+                <span class="sub-label">First Name</span>
+              </div>
+              <div class="compound-col name-col">
+                <input type="text" id="copiLastName" name="copiLastName" class="form-input" placeholder="Last Name">
+                <span class="sub-label">Last Name</span>
+              </div>
+            </div>
+            <div class="field-feedback" id="feedback-copi"></div>
+          </div>
+
+          <!-- 3. Department -->
+          <div class="form-group-row">
+            <label class="field-label required" for="department">
+              Department
+            </label>
+            <div class="input-compound single-input-wrap">
+              <select id="department" name="department" class="form-select full-width-select" required>
+                <option value="" disabled selected>-- Select Ramaiah Department / Sub-Branch --</option>
+                <optgroup label="Computer Science & Engineering (CSE) & Sub-Branches">
+                  <option value="Computer Science and Engineering (Core)">Computer Science and Engineering (Core)</option>
+                  <option value="Computer Science and Engineering (Cyber Security)">Computer Science and Engineering (Cyber Security)</option>
+                  <option value="Computer Science and Engineering (Data Structures & Algorithms)">Computer Science and Engineering (Data Structures & Algorithms)</option>
+                  <option value="Computer Science and Engineering (Artificial Intelligence & Machine Learning)">Computer Science and Engineering (Artificial Intelligence & Machine Learning)</option>
+                  <option value="Computer Science and Engineering (Data Science)">Computer Science and Engineering (Data Science)</option>
+                  <option value="Computer Science and Engineering (IoT & Cyber Security)">Computer Science and Engineering (IoT & Cyber Security)</option>
+                </optgroup>
+                <optgroup label="Allied Computing & Information Technology">
+                  <option value="Information Science and Engineering">Information Science and Engineering</option>
+                  <option value="Artificial Intelligence & Machine Learning">Artificial Intelligence & Machine Learning</option>
+                  <option value="Artificial Intelligence & Data Science">Artificial Intelligence & Data Science</option>
+                </optgroup>
+                <optgroup label="Other Engineering Departments">
+                  <option value="Electronics and Communication Engineering">Electronics and Communication Engineering</option>
+                  <option value="Electrical and Electronics Engineering">Electrical and Electronics Engineering</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
+                  <option value="Civil Engineering">Civil Engineering</option>
+                  <option value="Biotechnology">Biotechnology</option>
+                  <option value="Chemical Engineering">Chemical Engineering</option>
+                  <option value="Medical Electronics Engineering">Medical Electronics Engineering</option>
+                  <option value="Industrial Engineering and Management">Industrial Engineering and Management</option>
+                </optgroup>
+                <optgroup label="Basic Sciences & Humanities">
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Humanities">Humanities</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field-feedback" id="feedback-department"></div>
+          </div>
+
+          <!-- 4. Year -->
+          <div class="form-group-row">
+            <label class="field-label" for="year">
+              Year
+            </label>
+            <div class="input-compound single-input-wrap">
+              <input type="text" id="year" name="year" class="form-input" value="2026" style="max-width: 260px;">
+              <span class="sub-label" id="yearRangeText">From 01/01/2026 to 31/12/2026</span>
+            </div>
+            <div class="field-feedback" id="feedback-year"></div>
+          </div>
+
+          <!-- 5. Research Project Details -->
+          <div class="form-group-row">
+            <label class="field-label required" for="projectDetails">
+              Research Project Details
+            </label>
+            <div class="input-compound single-input-wrap">
+              <textarea id="projectDetails" name="projectDetails" class="form-textarea" rows="3" 
+                placeholder="Enter or auto-extract Project Title, Scope, and Objectives" required></textarea>
+            </div>
+            <div class="field-feedback" id="feedback-projectDetails"></div>
+          </div>
+
+          <!-- 6. Sanctioning Authority -->
+          <div class="form-group-row">
+            <label class="field-label required" for="sanctioningAuthority">
+              Sanctioning Authority
+            </label>
+            <div class="input-compound single-input-wrap">
+              <select id="sanctioningAuthority" name="sanctioningAuthority" class="form-select full-width-select" required>
+                <option value="" disabled selected>-- Select Sanctioning Authority --</option>
+                <option value="DST (Department of Science and Technology)">DST (Department of Science and Technology)</option>
+                <option value="SERB (Science and Engineering Research Board)">SERB (Science and Engineering Research Board)</option>
+                <option value="AICTE">AICTE</option>
+                <option value="VGST / KSTePS (Govt. of Karnataka)">VGST / KSTePS (Govt. of Karnataka)</option>
+                <option value="CySecK (Centre of Excellence in Cybersecurity)">CySecK (Centre of Excellence in Cybersecurity)</option>
+                <option value="DRDO">DRDO</option>
+                <option value="ISRO">ISRO</option>
+                <option value="CSIR">CSIR</option>
+                <option value="BIRAC / DBT">BIRAC / DBT</option>
+                <option value="ICMR">ICMR</option>
+                <option value="MeitY (Ministry of Electronics and Information Technology)">MeitY (Ministry of Electronics and Information Technology)</option>
+                <option value="VTU (Visvesvaraya Technological University)">VTU (Visvesvaraya Technological University)</option>
+                <option value="Government of Karnataka">Government of Karnataka</option>
+                <option value="Other Industry / Private Funding">Other Industry / Private Funding</option>
+              </select>
+            </div>
+            <div class="field-feedback" id="feedback-sanctioningAuthority"></div>
+          </div>
+
+          <!-- 7. Amount Received -->
+          <div class="form-group-row">
+            <label class="field-label required" for="amountReceived">
+              Amount Received
+            </label>
+            <div class="input-compound single-input-wrap">
+              <div class="input-prefix-box">
+                <span class="currency-symbol">₹</span>
+                <input type="text" id="amountReceived" name="amountReceived" class="form-input has-prefix" 
+                  placeholder="e.g. 60,000 or 20,00,000" required>
+              </div>
+            </div>
+            <div class="field-feedback" id="feedback-amountReceived"></div>
+          </div>
+
+          <!-- 8. Upload Sanction Letter -->
+          <div class="form-group-row upload-row">
+            <label class="field-label required">
+              Upload sanction letter of the Project
+            </label>
+            <div class="input-compound single-input-wrap">
+              
+              <!-- Drag and Drop Dropzone -->
+              <div class="upload-dropzone" id="uploadDropzone">
+                <input type="file" id="fileInput" accept=".pdf,application/pdf" class="file-input-hidden">
+                <button type="button" class="btn-browse-primary" id="btnBrowseFiles">
+                  Browse Files
+                </button>
+                <div class="drop-hint">or drag and drop PDF sanction letter here</div>
+              </div>
+
+              <!-- Uploaded File Pill -->
+              <div class="uploaded-file-info hidden" id="uploadedFileInfo">
+                <div class="file-info-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                <div class="file-info-text">
+                  <div class="file-name" id="fileNameDisplay">document.pdf</div>
+                  <div class="file-size" id="fileSizeDisplay">0 KB</div>
+                </div>
+                <button type="button" class="btn-remove-file" id="btnRemoveFile" title="Remove file">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Form Submit / Action Buttons -->
+          <div class="form-actions-bar">
+            <button type="submit" class="btn-submit" id="btnSubmitForm">
+              <i class="fa-solid fa-floppy-disk"></i> Submit to IQAC Records
+            </button>
+            <button type="button" class="btn-secondary" id="btnResetForm">
+              <i class="fa-solid fa-arrow-rotate-left"></i> Reset Form
+            </button>
+            <button type="button" class="btn-outline" id="btnExtractAgain">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Re-Extract
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Processing Spinner Overlay -->
+  <div class="processing-modal hidden" id="processingModal">
+    <div class="processing-card">
+      <div class="spinner-ring"></div>
+      <h3 id="processStepTitle">Analyzing Document...</h3>
+      <p id="processStepDesc">Extracting Principal Investigator, Grant Amount, Authority, and Department</p>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Records Modal / Drawer -->
+  <div class="modal-overlay hidden" id="recordsModal">
+    <div class="records-modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-award"></i> Registered IQAC Funded Projects
+        </div>
+        <div class="modal-actions">
+          <a href="/api/projects/export/csv" class="btn-action-sm btn-csv" download>
+            <i class="fa-solid fa-file-csv"></i> Export CSV
+          </a>
+          <button type="button" class="btn-icon" id="btnCloseRecords"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="table-container">
+          <table class="projects-table">
+            <thead>
+              <tr>
+                <th>PI Name</th>
+                <th>Co-PI</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Project Details</th>
+                <th>Authority</th>
+                <th>Amount (₹)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projectsTableBody">
+              <tr>
+                <td colspan="8" class="text-center text-muted">No projects saved yet. Fill out the form or load a sample to test!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

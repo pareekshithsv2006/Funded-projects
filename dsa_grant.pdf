@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1167 >>
+stream
+BT
+/F1 14 Tf
+50 740 Td
+(SCIENCE AND ENGINEERING RESEARCH BOARD \(SERB\), GOVT. OF INDIA) Tj
+/F1 11 Tf
+0 -22 Td
+(Core Research Grant \(CRG\) - Sanction Letter 2023) Tj
+0 -15 Td
+(----------------------------------------------------------------------------------------------------) Tj
+/F1 10 Tf
+0 -22 Td
+(File Number: CRG/2023/004812) Tj
+0 -22 Td
+(Date of Sanction: 12 October 2023) Tj
+0 -22 Td
+(Principal Investigator \(PI\): Dr. S. S. Sannakki, Associate Professor) Tj
+0 -22 Td
+(Co-Principal Investigator \(Co-PI\): Dr. K. R. Venugopal) Tj
+0 -22 Td
+(Department: Department of Computer Science and Engineering \(Data Structures\)) Tj
+0 -22 Td
+(Institution: M S Ramaiah Institute of Technology, Bangalore) Tj
+0 -22 Td
+(Project Title: "High-Performance Parallel Graph Data Structures and Dynamic Shortest Path Algorithms for Distributed Networks") Tj
+0 -22 Td
+(Sanctioning Authority: SERB \(Science and Engineering Research Board\)) Tj
+0 -22 Td
+(Total Sanctioned Amount: Rs. 12,00,000/- \(Rupees Twelve Lakhs only\)) Tj
+0 -22 Td
+(Duration: 2 Years \(2023 - 2025\)) Tj
+0 -35 Td
+(This is an official research grant sanction letter registered in Ramaiah IQAC records.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001460 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1530
+%%EOF
